@@ -80,6 +80,7 @@ preset:
     "TypeScript: Bun, moon, oxlint, oxfmt, vitest, knip, dependency-cruiser": ts
     "Cloudflare: the TypeScript preset with a Worker (Hono, Wrangler)": cloudflare
     "Rust: a Cargo workspace, a core library and a command line": rust
+    "TypeScript and Rust: both presets in one repository (Bun and moon, a Cargo workspace)": ts-rust
   default: base
 
 method:
@@ -142,7 +143,7 @@ release:
 # Computed: never asked.
 ts:
   type: bool
-  default: "{{ preset in ['ts', 'cloudflare'] }}"
+  default: "{{ preset in ['ts', 'cloudflare', 'ts-rust'] }}"
   when: false
 cloudflare:
   type: bool
@@ -150,7 +151,7 @@ cloudflare:
   when: false
 rust:
   type: bool
-  default: "{{ preset == 'rust' }}"
+  default: "{{ preset in ['rust', 'ts-rust'] }}"
   when: false
 crate:
   type: str

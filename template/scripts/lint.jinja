@@ -17,7 +17,8 @@ bun run format:check
 bun run typecheck
 bun run knip
 bun run deps
-{%- elif rust %}
+{%- endif %}
+{%- if rust %}
 
 cargo fmt --all --check
 if [ "${GITHUB_ACTIONS:-}" = "true" ]; then
@@ -34,7 +35,8 @@ if command -v cargo-deny >/dev/null 2>&1; then
 else
   echo "lint: cargo-deny is not installed, licences and sources not checked (CI checks them)"
 fi
-{%- else %}
+{%- endif %}
+{%- if not ts and not rust %}
 
 # Add the project's linters here.
 {%- endif %}

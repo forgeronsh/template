@@ -22,9 +22,8 @@ Read `copier.yml` for the current questions and choices; do not rely on this lis
   - `cloudflare` for anything served on the web or as an API on Cloudflare (Workers, D1, KV, R2);
   - `ts` for TypeScript libraries, tools or several packages that do not run on Cloudflare;
   - `rust` for a binary, a library or a performance-critical engine in Rust;
+  - `ts-rust` for a project with both a TypeScript and a Rust part (a TS framework with a Rust host or CLI, as in Stackforge);
   - `base` for another language, or when the stack is not decided.
-
-  A project that needs both Rust and TypeScript: say that no preset combines them yet, propose the preset of the main part, and record the gap for the owner.
 - `method`: `nanofactory` by default (the work lives in Linear: tickets, deliveries, decisions, through the Claude Code plugin); then `linear_workspace` (`forgeronsh` unless told otherwise) and `linear_team`, the team's key (propose two to four capitals from the name; `nf-setup` creates the team if it does not exist); `none` for a small tool or an experiment. Minifactory is not available yet: say so if asked.
 - `license`: `Apache-2.0` by default, `MIT` if asked. `updates`: `renovate` by default. `release`: yes, unless nothing will ever be published.
 
