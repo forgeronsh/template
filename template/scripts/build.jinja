@@ -11,13 +11,17 @@ bun run build
 
 # The packages are not compiled (`exports` points at src/): an app adds its build task to its
 # moon.yml, and this script runs them with `moon run :build`.
+{%- if not rust %}
 echo "build: no app to build yet"
-{%- elif rust %}
+{%- endif %}
+{%- endif %}
+{%- if rust %}
 
 cargo build --workspace --release --locked
 mkdir -p dist
 cp target/release/{{ project_name }} dist/
-{%- else %}
+{%- endif %}
+{%- if not ts and not rust %}
 
 # Add the project's build here.
 echo "build: nothing to build yet"
